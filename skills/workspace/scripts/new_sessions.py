@@ -17,7 +17,24 @@ from concurrent.futures import ProcessPoolExecutor
 PROJECTS = os.path.expanduser("~/.claude/projects")
 NOISE = re.compile(
     r"<(system-reminder|delta-environment|delta-thread-history|local-command[\w-]*)\b[^>]*>.*?</\1>", re.S)
+COMMAND = re.compile(r"<command-name>(.*?)</command-name>", re.S)
+ARGUMENTS = re.compile(r"<command-args>(.*?)</command-args>", re.S)
 PART = 60_000
+
+
+def answers(result):
+    """What the user answered in AskUserQuestion; the log keeps it as a tool result, not as text."""
+    given = result.get("answers") if isinstance(result, dict) and "questions" in result else None
+    if not isinstance(given, dict):
+        return ""
+    return "\n".join(f"[question from Claude] {q}\n[answer] {a}" for q, a in given.items())
+
+
+def typed(content):
+    """A slash command as it was typed, or nothing if no text followed it."""
+    name, arguments = COMMAND.search(content), ARGUMENTS.search(content)
+    text = arguments.group(1).strip() if arguments else ""
+    return f"{name.group(1).strip()} {text}" if name and text else ""
 
 
 def read(path):
@@ -37,9 +54,13 @@ def read(path):
         if isinstance(content, list):
             content = "\n".join(b.get("text", "") for b in content if b.get("type") == "text")
         content = NOISE.sub("", content or "").strip()
-        if not content or content.startswith(("<task-notification", "<command-name")):
-            continue
         user = o["type"] == "user"
+        if user and content.startswith(("<command-name", "<command-message")):
+            content = typed(content)
+        if user and not content:
+            content = answers(o.get("toolUseResult"))
+        if not content or content.startswith("<task-notification"):
+            continue
         if not user and len(content) < 160:
             continue
         messages.append((o.get("timestamp", ""), "USER" if user else "CLAUDE", content))

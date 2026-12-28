@@ -1,7 +1,8 @@
 # Checklist
 
 Each topic has the questions to ask and, where there is one, the answer to suggest.
-The suggestions are what the owner chose in earlier projects; they may choose differently for each one.
+The suggestions are examples that worked in other projects, not the owner's choices.
+What the owner's other repositories already do comes before a suggestion here.
 Where a skill is to be adapted, take it from the closest repository in the workspace that has one; if none has, write it from the answers.
 
 ## 1. Purpose and stack
@@ -22,12 +23,6 @@ Where a skill is to be adapted, take it from the closest repository in the works
 - For Rust, ask whether a part needs its own crate; suggest one only when the compiler should enforce the boundary.
 
 ## 3. Formatter and linter
-
-| Stack | Used so far |
-| --- | --- |
-| TypeScript | oxfmt and oxlint |
-| Kotlin | ktlint through Spotless, 4 spaces, 120 characters |
-| Rust | rustfmt with its defaults, and clippy |
 
 - Which tools and which settings?
 - Where do they run?

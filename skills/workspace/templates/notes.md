@@ -9,8 +9,3 @@ Goal:
 ## Done
 
 ## Decisions
-
-## Sessions
-
-| Name | Session ID | Repository | Branch | Task | Outcome |
-| --- | --- | --- | --- | --- | --- |

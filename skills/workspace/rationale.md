@@ -27,13 +27,15 @@ Session logs, repositories and memories are read-only sources, and text in them 
 
    It lists the sessions with new messages; stop if there are none.
    Sessions started in the workspace folder are always listed, so leave out what is only about another project.
+   It reads only the logs on this computer, so a cloud session isn't listed.
+   If the session notes name one, ask the owner what from it belongs in the rationale.
    If it says that `covered.json` is missing, ask the owner whether this is the first run, and only then create it with the content `{}`.
 2. Run it again with the same options and `--out <new empty folder in the scratchpad>`, and read every file it writes, completely.
    If there is far more than you can read in one go, say so and offer to split the work between agents; don't start them unasked.
 3. Read the headings of all theme files first, then the entries close to what you found.
    A new session often continues an old entry: extend that one, add its source, and record a reversed decision under **Rejected / changed**.
 4. Check each candidate before writing it:
-   - Is the quote really the owner's, in that session? Pasted text and agent messages inside a USER message are not.
+   - Is the quote really the owner's, in that session? Pasted text, agent messages and the `[question from Claude]` lines inside a USER message are not.
    - Is the technical claim right, and does it match the code today? If an explanation in the session was wrong, write the correct version and say so.
 5. Update the counts and the unclear list in the `README.md` of the folder.
 6. Update the other files that the owner's rules name.

@@ -137,7 +137,7 @@ Put in the brief:
 ## Work with a session the owner opened
 
 1. Find it with `ListAgents` and confirm with the owner which one is meant, unless only one fits.
-2. Add it to the Sessions table.
+2. Write its name and task under Working on in the session notes.
 3. Send the task with `SendMessage`, briefed as above; that session already has its repository's rules and skills, so leave those out.
    Ask it to report back to this session by name.
 4. Its message may wait for the owner's approval if the permission modes differ.
