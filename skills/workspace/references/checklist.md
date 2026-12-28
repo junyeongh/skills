@@ -41,7 +41,8 @@ Workflows differ, so ask these without suggesting an answer.
 If another repository in the workspace has its own rules or skills for this, show them and ask whether to use the same.
 Write the answers as skills of the repository, such as `commit` and `branching`, or as a line in its `CLAUDE.md` or `CLAUDE.local.md` when a line is enough.
 
-- What does a commit message look like, and what goes in one commit?
+- Is there a commit convention that the owner, a team or agents should follow?
+  If there is none, don't make one up.
 - Are commits signed, and what should an agent do when signing fails?
 - Which branches are there, what is each for, and how does work get from one to the next?
 - Do agents work in the main checkout or in separate worktrees?
