@@ -55,7 +55,7 @@ Ask these without suggesting an answer too, and look for existing rules in the s
 - Will it be released, and how is it installed?
 - Which version scheme, where does the version live, and who decides the next one?
 - What are the steps of a release, and which of them may an agent do?
-  If there are several, offer to write them as a skill of the repository, such as `bump-version`.
+  If there are several, offer to write them as a skill of the repository, such as `release`.
 - For an installed app, do development builds need their own identity and data?
 - For an app that needs a signing key, where is the key backed up?
 
