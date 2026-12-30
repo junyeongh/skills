@@ -1,6 +1,6 @@
 # Coordinate a project
 
-This session works on one project from the workspace folder.
+This session works on one project with several repositories, started in the workspace folder, or on one repository, usually started in it.
 It plans, delegates, checks and keeps the notes.
 It makes small changes in a repository itself, after reading that repository's rules and matching skills, and delegates larger ones.
 
@@ -10,11 +10,13 @@ It makes small changes in a repository itself, after reading that repository's r
   Finished work moves to the notes of the session that did it, and its line leaves both the README and the repository's todo.
 - The README's Todo is the overview of the whole project, in the format below; the repository's todo has the details, grouped by the same stages.
   Change both together.
+  A session on one repository may finish an item too: it removes the line from the repository's todo and tells the owner that the project's README still has it.
+  A repository that is a project of its own has no `todo.md`: the README's Todo holds the details, and leaves out the headings per repository.
 - The README's Backlog holds only work that belongs to no single repository; the rest is in the repository's backlog.
 - The Working on section of the session notes says what this session does, chosen with the owner, mostly from the todos.
   An item stays in its todo until the work is finished and checked.
 - Once a question in `decisions.md` is answered, move it from Open to Settled as one line, and keep the discussion in the session notes.
-- In `_projects`, write only to your own session folder, your line in `sessions.md`, the README, `decisions.md`, the todos and the backlogs; another session may be working on the same project.
+- In the project folder, write only to your own session folder, your line in `sessions.md`, the README, `decisions.md`, the todos and the backlogs; another session may be working on the same project.
 - Keep live status out of the files, because it goes stale.
 
 ## The README's Todo and Backlog
@@ -76,18 +78,34 @@ Before a task that one of them covers, read its `SKILL.md` yourself or tell the 
 
 ## Begin
 
-1. Find the project the owner means and read its `project.json`.
-   If it isn't clear, list the folders in `_projects` and ask.
-   A repository without a project folder doesn't need this: work in it directly.
+1. Find the project folder.
+   In a session started in a repository, it is `.project` in that repository, also when the repository is part of a larger project.
+   In the workspace folder, it is the one the owner means; read its `project.json` if it has several repositories.
+   If it isn't clear, list the folders in `.projects` and the repositories with a `.project` folder, and ask.
+   A repository without `.project` doesn't need this: work in it directly, or offer to set one up.
    For a new project, or when work starts to span several repositories, offer to create a project (`bootstrap.md`).
 2. Take the session ID from `$CLAUDE_CODE_SESSION_ID`.
    If `sessions/session-<first 8>` exists, read its notes and continue.
    Otherwise create it, copy `<skill>/templates/notes.md` into it, and add a line at the top of the table in `sessions.md`.
-3. Read the project's `README.md` and `decisions.md`, each repository's `todo.md` and `backlog.md`, and the notes of the latest earlier session.
+   If the repository has no `sessions.md` yet, start it with the heading `# Sessions` and a table with the columns Session, Started and About, newest first.
+   Create `decisions.md`, with the headings `# Decisions`, `## Open` and `## Settled`, when the first decision or question comes up, and `rationale/` when the owner asks for the rationale.
+3. Read these, and nothing else in the project folder yet:
+   - the plan: the Todo in `README.md`, or `todo.md` in a repository that has one
+   - the Open section of `decisions.md`
+   - the first rows of `sessions.md`, and the Open section of the latest earlier notes
+
+   This prints one section of a file:
+
+   ```sh
+   sed -n '/^## Open/,/^## [^O]/p' <file>
+   ```
+
+   In a project with several repositories, read a repository's `todo.md` once the owner has chosen work in it.
+   Read a backlog when the owner wants to plan something new, or when the plan is empty.
    Check a carried-over fact before relying on it.
 4. For each repository look at its skills, the branch, uncommitted changes and unpushed commits.
 5. Tell the owner in a few lines where things stand and what was left open.
-   Unless they already gave the goal, name the open lines of the earliest stage in the README that could go together in one session, and the owner's tasks that hold something up, and let them choose.
+   Unless they already gave the goal, name the open lines of the earliest stage in the plan that could go together in one session, and the owner's tasks that hold something up, and let them choose.
    Write what is chosen under Working on in the session notes.
 
 ## Keep the notes current
@@ -110,7 +128,7 @@ A workflow does, because it costs more.
 
 | Use | When |
 | --- | --- |
-| This session | Reading, answering, planning, checking results, the files in `_projects`, and a requested change that takes a handful of edits |
+| This session | Reading, answering, planning, checking results, the files in the project folder, and a requested change that takes a handful of edits |
 | One subagent | One larger task, also when it touches several repositories |
 | A dynamic workflow | Several larger independent tasks, or work that needs a separate check; say how many agents it takes and wait for a yes |
 | A session the owner opened in a repository | Long work the owner wants to follow or steer |
@@ -119,7 +137,7 @@ A workflow does, because it costs more.
 - Give tasks that touch the same files to one agent.
 - Only one agent or session at a time changes a repository's main checkout, this session included.
   Parallel work in one repository needs a separate checkout per agent; make and combine them the way the owner's Git rules say, and ask if they don't say.
-  Automatic worktree isolation doesn't work from here, because the workspace folder isn't a git repository.
+  Automatic worktree isolation doesn't work in a session started in the workspace folder, because that isn't a git repository.
 
 ## Brief an agent
 
@@ -128,6 +146,7 @@ Put in the brief:
 
 - the task, why it is wanted, and what counts as done
 - the full path of the repository or checkout, and the branch
+- what it needs from the project folder, as text or as a path and a section, and not to read the rest of it
 - which files to read first: the repository's `CLAUDE.md` and `CLAUDE.local.md`, the matching `SKILL.md` files in `<repo>/.claude/skills/`, by full path, and the README, as far as they exist
 - what not to touch, including uncommitted changes that are already there
 - what it may do with Git, from the owner's rules and this request, with the skill to follow

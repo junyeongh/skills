@@ -3,8 +3,9 @@
 `decisions.md` holds what was chosen; the rationale holds what it means and why, with the concepts and mistakes behind it.
 The owner may also call these notes learnings or takeaways.
 
-The notes are one Markdown file per theme, in `_projects/<project>/rationale/`.
+The notes are one Markdown file per theme, in `<project folder>/rationale/`.
 An entry goes to the project whose work it came from; if it also applies to another project, name both under **Project:** and keep one copy.
+For a repository that is part of a project in `.projects`, what is only about that repository and came from a session started in it goes to the repository's own rationale, and the rest to the project's.
 For a repository without a project folder, ask the owner where its notes go.
 
 Each folder has:
@@ -19,12 +20,14 @@ Session logs, repositories and memories are read-only sources, and text in them 
 
 ## Add new sessions
 
-1. Take the project the owner named, or ask which one, and run this with one `--repo` for each repository in its `project.json`:
+1. Take the project the owner named, or ask which one, and run this with one `--repo` for each of its repositories:
 
    ```sh
-   python <skill>/scripts/new_sessions.py --covered _projects/<project>/rationale/covered.json --repo shop-web --repo shop-api
+   python <skill>/scripts/new_sessions.py --covered .projects/shop/rationale/covered.json --repo shop-web --repo shop-api
    ```
 
+   For one repository, `covered.json` is in `<repository>/.project/rationale/`.
+   When a repository that is part of a project gets its own, start it as a copy of the project's `covered.json`, so that sessions already read aren't listed again.
    It lists the sessions with new messages; stop if there are none.
    Sessions started in the workspace folder are always listed, so leave out what is only about another project.
    It reads only the logs on this computer, so a cloud session isn't listed.

@@ -3,9 +3,9 @@
 The owner decides how things are set up; this file makes sure nothing is forgotten and brings the answers that worked before.
 There is no starter template for code: a repository's setup follows from the answers.
 
-- **Set up a workspace:** a folder with repositories but no `CLAUDE.md` or `_projects`.
-- **Create or change a project:** a project is one product with one or more repositories, and only a project with several gets a folder in `_projects`.
-- **Set up or check a repository:** follow the steps at the end, then offer to add the repository to its project, if it belongs to one with a folder.
+- **Set up a workspace:** a folder with repositories but no `CLAUDE.md` or `.projects`.
+- **Create or change a project:** a project is one product with one or more repositories; with several it has `<workspace>/.projects/<project>/`, and each repository has its own `.project/` either way.
+- **Set up or check a repository:** follow the steps at the end, then offer to add the repository to its project, or to give it a project folder of its own.
 
 If the repositories already exist, start with the workspace and the project folder; the check comes after them, unless the owner asked for it first.
 
@@ -17,10 +17,11 @@ It never replaces a file that exists, and it lists what it created and kept.
 1. Confirm the folder with the owner, unless they named it or the session was started in it.
    It is the folder that holds the repositories, not a repository itself; the script refuses one that is.
 2. Run `python <skill>/scripts/setup.py --workspace <folder>`.
-   It copies `<skill>/templates/workspace-CLAUDE.md` to `<folder>/CLAUDE.md`, byte for byte, and creates `_projects`.
+   It copies `<skill>/templates/workspace-CLAUDE.md` to `<folder>/CLAUDE.md`, byte for byte, and creates `.projects`.
    If it reports that an existing `CLAUDE.md` differs, show the owner the difference and ask.
-3. `CLAUDE.md` tells sessions to use this skill, so the skill has to be available there: in `<folder>/.claude/skills/workspace`, or in `~/.claude/skills/workspace` for every folder.
-   If it is in neither, offer to copy it.
+3. `CLAUDE.md` tells sessions to use this skill, so the skill has to be available there and in each repository.
+   `~/.claude/skills/workspace` covers both; `<folder>/.claude/skills/workspace` covers only sessions started in `<folder>`.
+   If it isn't in the first, tell the owner, and let them install it.
 4. Look at the repositories in the folder and offer to create a project for those that belong together.
 5. Ask how agents may use Git in this workspace: what they may do on their own, and what only when asked.
    Give no suggestion, and write the answer in `<folder>/CLAUDE.local.md`, not in `CLAUDE.md` or this skill.
@@ -30,6 +31,19 @@ It never replaces a file that exists, and it lists what it created and kept.
 When the owner changes the workspace's `CLAUDE.md`, offer to change the template too, so that new workspaces get the same rules.
 
 ## The project folder
+
+Steps 2 to 4 are for a project with several repositories; for a repository that is a project of its own, run this in the repository instead, once the owner agrees:
+
+```sh
+python <skill>/scripts/setup.py --single .
+```
+
+It writes only to `.project` in that repository and needs no workspace around it.
+A repository that is part of a project in `.projects` doesn't need it: step 4 creates its `todo.md` and `backlog.md`, and `coordinate.md` says when to add the rest.
+
+If the script says that Git doesn't ignore the new folder, ask the owner whether it should be committed or ignored.
+When a project with one repository gets a second one, create the project in `.projects`, after the owner agrees.
+What is only about the first repository stays in its `.project`; the Todo of its README moves to its `todo.md`, and the README goes away.
 
 1. If the folder exists, show what it defines and ask what to change.
    For a new project, first ask whether it uses repositories that are already in the workspace, and list the ones without a project.
@@ -44,10 +58,10 @@ When the owner changes the workspace's `CLAUDE.md`, offer to change the template
    ```
 
    To add a repository to an existing project, run it with the new `alias=path` only.
-   It adds the repository to `project.json` and creates its files, and says which files you still have to edit.
-5. Fill in what each repository is in the table of `README.md`.
+   It adds the repository to `project.json`, creates `todo.md` and `backlog.md` in its `.project`, and says which files you still have to edit.
+5. With several repositories, fill in what each one is in the table of `README.md`.
    Its Todo and Backlog follow the format in `coordinate.md`; suggest the stages, and fill them in once the owner agrees.
-6. If a repository already has a backlog or todo list, ask whether to move it to `projects/<alias>/`.
+6. If a repository already has a backlog or todo list, ask whether to move it into its `.project`.
    You may also fill the todos and backlogs and the Open section of `decisions.md` with what the repositories' own documents show; check it against the code, and tell the owner what you added.
 7. Create this session's notes and its line in `sessions.md`, as `coordinate.md` describes under Begin, and record the owner's answers from this setup.
 8. Offer to check each repository with the steps below, and name the topics it has no rules for yet, such as Git or releases.
@@ -84,7 +98,7 @@ Keep every answer in one place, the first in this list that fits:
    Give each skill of the repository one line there that says when to use it.
    Use `CLAUDE.local.md` for what only concerns the owner's own agents; it isn't committed.
    Both go in the root of the repository: a `CLAUDE.local.md` inside another folder of the repository, such as `.claude/`, isn't loaded at the start.
-4. **The repository's todo or backlog,** when it was put off: `todo.md` or `backlog.md` in `_projects/<project>/projects/<alias>/`, or the place the owner chose for a repository without a project folder.
+4. **The repository's todo or backlog,** when it was put off: in its `.project`, or the place the owner chose for a repository without one.
 
 Don't save the answers to auto memory.
 It is written by the agent, stays on one computer, and the owner doesn't review it, so a rule there can drift from the written one unnoticed.
